@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-deploy
+  labels:
+    app: my-deploy
+spec:
+  replicas: 8
+  selector:
+    matchLabels:
+      app: my-deploy
+  template:
+    metadata:
+      labels:
+        app: my-deploy
+    spec:
+      containers:
+        - name: my-deploy
+          image: nobergann/node-k8s-test
+          ports:
+            - containerPort: 80
+          resources:
+            limits:
+              cpu: "250m"
+              memory: "931Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-deploy-service
+spec:
+  selector:
+    app: my-deploy
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer
